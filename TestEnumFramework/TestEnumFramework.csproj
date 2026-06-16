@@ -1,0 +1,11 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <EnableComHosting>true</EnableComHosting>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <!--To automatically build the .tlb (needs admin rights) -->
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="%systemRoot%\Microsoft.NET\Framework\v4.0.30319\regasm.exe $(OutputPath)TestEnumFramework.dll /tlb:TestEnumFramework.tlb /silent /codebase" />
+  </Target>
+</Project>

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <EnableComHosting>true</EnableComHosting>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="regsvr32 $(TargetDir)$(AssemblyName).comhost.dll /s" />
+  </Target>
+</Project>

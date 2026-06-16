@@ -1,9 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <TargetFramework>net10.0-windows</TargetFramework>
-    <EnableComHosting>true</EnableComHosting>
-  </PropertyGroup>
-  <Target Condition=" '$(ACam_DisableCOMRegistration)' == '' " Name="PostBuild" AfterTargets="PostBuildEvent">
-    <Exec Command="regsvr32 $(TargetDir)$(AssemblyName).comhost.dll /s" />
-  </Target>
-</Project>
